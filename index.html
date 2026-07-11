@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سینمافلیکس | فیلم و سریال</title>
+  <meta name="description" content="تماشا و جستجوی فیلم و سریال با دیتابیس TMDB">
+  <link rel="canonical" href="https://alibeatmaker.pages.dev/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="./index.html" class="logo">🎬 سینما<span>فلیکس</span></a>
+
+  <nav class="main-nav">
+    <a href="#trending" class="active">خانه</a>
+    <a href="#movies">فیلم‌ها</a>
+    <a href="#series">سریال‌ها</a>
+    <a href="./subscribe.html">اشتراک</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="جستجوی فیلم یا سریال…" autocomplete="off">
+    </div>
+    <button class="icon-btn" id="themeBtn" title="تغییر تم">🌙</button>
+    <span id="authSlot">
+      <a href="./Login/Login.html" class="btn-login">ورود</a>
+    </span>
+  </div>
+</header>
+
+<main id="app">
+  <!-- Config warning (shown if TMDB key missing) -->
+  <div class="config-warning" id="configWarning" style="display:none">
+    <b>⚠️ کلید TMDB تنظیم نشده است.</b><br>
+    برای نمایش فیلم‌ها و سریال‌ها، کلید API خود را از
+    <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org</a>
+    دریافت کرده و در فایل <code>js/config.js</code> در فیلد <code>API_KEY</code> یا <code>ACCESS_TOKEN</code> قرار دهید.
+  </div>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" style="display:none">
+    <div class="hero__bg" id="heroBg"></div>
+    <div class="hero__content">
+      <span class="hero__badge" id="heroBadge">ترند امروز</span>
+      <h1 class="hero__title" id="heroTitle"></h1>
+      <div class="hero__meta" id="heroMeta"></div>
+      <p class="hero__overview" id="heroOverview"></p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="heroDetailsBtn">جزئیات بیشتر ▶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search results -->
+  <section class="section" id="searchSection" style="display:none">
+    <div class="section__head">
+      <h2><span class="accent">نتایج</span> جستجو</h2>
+    </div>
+    <div class="row grid" id="searchResults"></div>
+  </section>
+
+  <!-- Trending -->
+  <section class="section" id="trending">
+    <div class="section__head"><h2><span class="accent">🔥</span> ترند هفته</h2></div>
+    <div class="row" id="rowTrending"></div>
+  </section>
+
+  <!-- Movies -->
+  <section class="section" id="movies">
+    <div class="section__head"><h2><span class="accent">🎞️</span> فیلم‌های محبوب</h2></div>
+    <div class="row" id="rowMoviesPopular"></div>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2><span class="accent">⭐</span> برترین فیلم‌ها</h2></div>
+    <div class="row" id="rowMoviesTop"></div>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2><span class="accent">🎬</span> در حال اکران</h2></div>
+    <div class="row" id="rowMoviesNow"></div>
+  </section>
+
+  <!-- Series -->
+  <section class="section" id="series">
+    <div class="section__head"><h2><span class="accent">📺</span> سریال‌های محبوب</h2></div>
+    <div class="row" id="rowTvPopular"></div>
+  </section>
+
+  <section class="section">
+    <div class="section__head"><h2><span class="accent">🏆</span> برترین سریال‌ها</h2></div>
+    <div class="row" id="rowTvTop"></div>
+  </section>
+</main>
+
+<script src="./js/config.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/subscription.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جزئیات | سینمافلیکس</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="./index.html" class="logo">🎬 سینما<span>فلیکس</span></a>
+  <nav class="main-nav">
+    <a href="./index.html#trending">خانه</a>
+    <a href="./index.html#movies">فیلم‌ها</a>
+    <a href="./index.html#series">سریال‌ها</a>
+    <a href="./subscribe.html">اشتراک</a>
+  </nav>
+  <div class="header-actions">
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="جستجو…" autocomplete="off"
+             onkeydown="if(event.key==='Enter'&&this.value.trim()){location.href='./index.html?q='+encodeURIComponent(this.value.trim())}">
+    </div>
+    <button class="icon-btn" id="themeBtn" title="تغییر تم">🌙</button>
+    <a href="./Login/Login.html" class="btn-login">ورود</a>
+  </div>
+</header>
+
+<main id="detail">
+  <div class="spinner" id="loader"></div>
+  <div id="content" style="display:none">
+    <section class="detail-hero">
+      <div class="detail-hero__bg" id="detailBg"></div>
+      <div class="detail-wrap">
+        <img class="detail-poster" id="detailPoster" alt="">
+        <div class="detail-info">
+          <a href="./index.html" class="back-link">→ بازگشت</a>
+          <h1 id="detailTitle"></h1>
+          <p class="tagline" id="detailTagline" style="display:none"></p>
+          <div class="detail-meta" id="detailMeta"></div>
+          <div class="genres" id="detailGenres"></div>
+          <p class="overview" id="detailOverview"></p>
+          <div class="detail-actions">
+            <button class="btn btn--download" id="downloadBtn">⬇ دانلود</button>
+            <button class="btn btn--ghost" id="watchBtn">▶ پخش آنلاین</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section" id="trailerSection" style="display:none">
+      <h2>🎞️ تریلر</h2>
+      <div class="video-wrap"><iframe id="trailerFrame" allowfullscreen
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+    </section>
+
+    <section class="detail-section" id="castSection" style="display:none">
+      <h2>👥 بازیگران</h2>
+      <div class="cast-row" id="castRow"></div>
+    </section>
+
+    <section class="detail-section" id="similarSection" style="display:none">
+      <h2>✨ عناوین مشابه</h2>
+      <div class="row" id="similarRow"></div>
+    </section>
+  </div>
+
+  <!-- Subscription gate modal -->
+  <div class="modal-overlay" id="subModal">
+    <div class="modal">
+      <div class="modal-icon">🔒</div>
+      <h3>برای دانلود به اشتراک نیاز دارید</h3>
+      <p id="subModalText">برای دانلود و تماشای آفلاین این عنوان، ابتدا یکی از پلن‌های اشتراک را تهیه کنید.</p>
+      <div class="modal-actions">
+        <a class="btn btn--primary" href="./subscribe.html">خرید اشتراک</a>
+        <button class="btn btn--ghost" id="subModalClose">بستن</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="state" id="errorState" style="display:none">
+    <h3>خطا</h3>
+    <p id="errorText">دریافت اطلاعات ممکن نشد.</p>
+    <a href="./index.html" class="btn btn--primary" style="display:inline-block;margin-top:12px">بازگشت به خانه</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  داده‌ها از <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a> تأمین می‌شود.
+</footer>
+
+<script src="./js/config.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/subscription.js"></script>
+<script src="./js/details.js"></script>
+</body>
+</html>
